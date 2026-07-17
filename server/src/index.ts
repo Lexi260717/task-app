@@ -5,6 +5,7 @@ import path from 'path';
 import { initDb } from './db/database';
 import listsRouter from './routes/lists';
 import tasksRouter from './routes/tasks';
+import dataRouter from './routes/data';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -15,6 +16,7 @@ app.use(express.json());
 // API routes
 app.use('/api/lists', listsRouter);
 app.use('/api/tasks', tasksRouter);
+app.use('/api/data', dataRouter);
 
 // Health check
 app.get('/api/health', (_req, res) => {

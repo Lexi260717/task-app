@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { ListTodo, CalendarDays } from 'lucide-react';
+import { ListTodo, CalendarDays, Database } from 'lucide-react';
 
 export default function Header() {
   return (
@@ -38,6 +38,19 @@ export default function Header() {
         >
           <CalendarDays size={16} />
           日历
+        </NavLink>
+        <NavLink
+          to="/data"
+          className={({ isActive }) =>
+            `flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              isActive
+                ? 'bg-blue-50 text-blue-600'
+                : 'text-gray-600 hover:bg-gray-100'
+            }`
+          }
+        >
+          <Database size={16} />
+          数据
         </NavLink>
       </nav>
     </header>
